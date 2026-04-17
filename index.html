@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtuoso Piano — Classical Music Player</title>
+    <meta name="description"
+        content="A stunning web-based virtual piano with real piano samples. Play 10 iconic classical piano pieces with red key illuminations.">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ══ Prize Popup Modal ══ -->
+    <div id="prize-modal-overlay" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-icon">🎁</div>
+            <h2>A Secret Awaits…</h2>
+            <p>If you play the <strong>whole Moonlight Sonata 3rd Movement</strong> without stopping, you will get a
+                prize!</p>
+            <p class="modal-hint">🎁</p>
+            <button id="prize-modal-ok" class="btn btn-modal-ok">OK, I accept the challenge!</button>
+        </div>
+    </div>
+
+    <!-- ══ Main App ══ -->
+    <div class="app-container">
+        <header>
+            <h1>Virtuoso Piano</h1>
+            <p id="now-playing-label">Select a piece below to begin</p>
+        </header>
+
+        <div id="loading-bar" class="loading-bar">
+            <div class="loading-bar-inner"></div>
+            <span>Loading piano samples…</span>
+        </div>
+
+        <div class="song-library">
+            <div class="composer-group">
+                <h2 class="composer-name">🎼 Mozart</h2>
+                <div class="song-grid">
+                    <button class="btn play-song-btn" data-song="turkish" data-label="Turkish March">
+                        <span class="song-title">Turkish March</span>
+                        <span class="song-sub">Rondo alla Turca</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="composer-group">
+                <h2 class="composer-name">🎼 Beethoven</h2>
+                <div class="song-grid">
+                    <button class="btn play-song-btn" data-song="moonlight" data-label="Moonlight Sonata 3rd Mvt">
+                        <span class="song-title">Moonlight Sonata 🔐</span>
+                        <span class="song-sub">Op. 27 No. 2 — 3rd Movement</span>
+                    </button>
+                    <button class="btn play-song-btn" data-song="fur_elise" data-label="Für Elise">
+                        <span class="song-title">Für Elise</span>
+                        <span class="song-sub">Bagatelle in A minor</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="composer-group">
+                <h2 class="composer-name">🎼 Chopin</h2>
+                <div class="song-grid">
+                    <button class="btn play-song-btn" data-song="chopin_nocturne" data-label="Nocturne Op. 9 No. 2">
+                        <span class="song-title">Nocturne Op. 9 No. 2</span>
+                        <span class="song-sub">in E♭ major</span>
+                    </button>
+                    <button class="btn play-song-btn" data-song="fantaisie_impromptu" data-label="Fantaisie Impromptu">
+                        <span class="song-title">Fantaisie Impromptu</span>
+                        <span class="song-sub">Op. 66 in C♯ minor</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="composer-group">
+                <h2 class="composer-name">🎼 Bach</h2>
+                <div class="song-grid">
+                    <button class="btn play-song-btn" data-song="bach_prelude" data-label="Prelude in C Major">
+                        <span class="song-title">Prelude in C Major</span>
+                        <span class="song-sub">Well-Tempered Clavier, BWV 846</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="composer-group">
+                <h2 class="composer-name">🎼 Debussy</h2>
+                <div class="song-grid">
+                    <button class="btn play-song-btn" data-song="clair_de_lune" data-label="Clair de Lune">
+                        <span class="song-title">Clair de Lune</span>
+                        <span class="song-sub">Suite bergamasque</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="composer-group">
+                <h2 class="composer-name">🎼 Liszt</h2>
+                <div class="song-grid">
+                    <button class="btn play-song-btn" data-song="hungarian_rhapsody"
+                        data-label="Hungarian Rhapsody No. 2">
+                        <span class="song-title">Hungarian Rhapsody No. 2</span>
+                        <span class="song-sub">in C♯ minor</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="composer-group">
+                <h2 class="composer-name">🎼 Satie</h2>
+                <div class="song-grid">
+                    <button class="btn play-song-btn" data-song="gymnopedie" data-label="Gymnopédie No. 1">
+                        <span class="song-title">Gymnopédie No. 1</span>
+                        <span class="song-sub">Lent et douloureux</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="composer-group">
+                <h2 class="composer-name">🎼 Yiruma</h2>
+                <div class="song-grid">
+                    <button class="btn play-song-btn" data-song="river_flows" data-label="River Flows in You">
+                        <span class="song-title">River Flows in You</span>
+                        <span class="song-sub">Contemporary Neoclassical</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="playback-controls">
+            <button id="stop-btn" class="btn btn-secondary btn-stop">⏹ Stop</button>
+        </div>
+
+        <!-- Keyboard Controls Legend -->
+        <div class="keyboard-legend">
+            <div class="legend-header">
+                <span class="legend-title">⌨️ Keyboard — Every key is a note (chromatic, all 45 keys)</span>
+                <span id="octave-display" class="octave-display">Range: C3 → A#6 (← → to shift)</span>
+            </div>
+            <div class="legend-row">
+                <span class="legend-row-label">Row 1<br>Oct N</span>
+                <div class="legend-keys">
+                    <span class="legend-key kb-C">1=C</span><span class="legend-key kb-Cs">2=C#</span><span
+                        class="legend-key kb-D">3=D</span><span class="legend-key kb-Ds">4=D#</span><span
+                        class="legend-key kb-E">5=E</span><span class="legend-key kb-F">6=F</span><span
+                        class="legend-key kb-Fs">7=F#</span><span class="legend-key kb-G">8=G</span><span
+                        class="legend-key kb-Gs">9=G#</span><span class="legend-key kb-A">0=A</span><span
+                        class="legend-key kb-As">-=A#</span><span class="legend-key kb-B">==B</span>
+                </div>
+            </div>
+            <div class="legend-row">
+                <span class="legend-row-label">Row 2<br>Oct N+1</span>
+                <div class="legend-keys">
+                    <span class="legend-key kb-C">Q=C</span><span class="legend-key kb-Cs">W=C#</span><span
+                        class="legend-key kb-D">E=D</span><span class="legend-key kb-Ds">R=D#</span><span
+                        class="legend-key kb-E">T=E</span><span class="legend-key kb-F">Y=F</span><span
+                        class="legend-key kb-Fs">U=F#</span><span class="legend-key kb-G">I=G</span><span
+                        class="legend-key kb-Gs">O=G#</span><span class="legend-key kb-A">P=A</span><span
+                        class="legend-key kb-As">[=A#</span><span class="legend-key kb-B">]=B</span>
+                </div>
+            </div>
+            <div class="legend-row">
+                <span class="legend-row-label">Row 3<br>Oct N+2</span>
+                <div class="legend-keys">
+                    <span class="legend-key kb-C">A=C</span><span class="legend-key kb-Cs">S=C#</span><span
+                        class="legend-key kb-D">D=D</span><span class="legend-key kb-Ds">F=D#</span><span
+                        class="legend-key kb-E">G=E</span><span class="legend-key kb-F">H=F</span><span
+                        class="legend-key kb-Fs">J=F#</span><span class="legend-key kb-G">K=G</span><span
+                        class="legend-key kb-Gs">L=G#</span><span class="legend-key kb-A">;=A</span><span
+                        class="legend-key kb-As">'=A#</span>
+                </div>
+            </div>
+            <div class="legend-row">
+                <span class="legend-row-label">Row 4<br>Oct N+2/3</span>
+                <div class="legend-keys">
+                    <span class="legend-key kb-B">Z=B</span><span class="legend-key kb-C">X=C</span><span
+                        class="legend-key kb-Cs">C=C#</span><span class="legend-key kb-D">V=D</span><span
+                        class="legend-key kb-Ds">B=D#</span><span class="legend-key kb-E">N=E</span><span
+                        class="legend-key kb-F">M=F</span><span class="legend-key kb-Fs">,=F#</span><span
+                        class="legend-key kb-G">.=G</span><span class="legend-key kb-Gs">/=G#</span>
+                </div>
+            </div>
+            <div class="legend-row legend-nav-row">
+                <span class="legend-row-label">Shift</span>
+                <div class="legend-keys">
+                    <span class="legend-key nav-key">← Shift All Down 1 Octave</span>
+                    <span class="legend-key nav-key">→ Shift All Up 1 Octave</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="piano-wrapper">
+            <div id="piano" class="piano">
+                <!-- Keys will be dynamically generated by JS -->
+            </div>
+        </div>
+
+        <div class="footer-actions">
+            <button id="unlock-guitar-btn" class="btn btn-unlock-secret">🎸 Unlock Guitar 🎸</button>
+        </div>
+
+        <!-- ══ SECRET GUITAR AREA (hidden until unlocked) ══ -->
+        <div id="secret-guitar-area" class="secret-area locked">
+            <div class="secret-lock-message">
+                🔒 <span>Play the full Moonlight Sonata 3rd Movement to unlock a secret!</span>
+            </div>
+            <div class="secret-unlocked-content">
+                <div class="secret-reveal-header">
+                    <div class="confetti-burst" id="confetti-burst">🎉🎸🏆🎊🎸🎉</div>
+                    <h2 class="secret-title">🎸 Secret Guitar Unlocked!</h2>
+                    <p class="secret-sub">You conquered Beethoven. Here's your reward.</p>
+                </div>
+                <div class="guitar-body">
+                    <div class="guitar-controls">
+                        <span class="guitar-hint">Click a fret to pluck a string</span>
+                    </div>
+                    <div id="guitar-fretboard" class="guitar-fretboard">
+                        <!-- Dynamically generated by JS -->
+                    </div>
+                    <div class="guitar-string-labels">
+                        <span>E2</span><span>A2</span><span>D3</span><span>G3</span><span>B3</span><span>E4</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="ToneMidi.js"></script>
+    <script src="midiData.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
